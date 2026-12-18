@@ -276,8 +276,19 @@ func (s *subscription) change(parent context.Context, add bool, channels []strin
 		s.fail(err)
 		return err
 	}
-	stop := interruptOnCancel(ctx, s.connection)
-	defer stop()
+	// Record cancellation before the transport interruption can wake Receive.
+	// Otherwise its consequent I/O failure can win the first terminal cause.
+	interrupted := make(chan struct{})
+	stop := context.AfterFunc(ctx, func() {
+		defer close(interrupted)
+		s.fail(ctx.Err())
+		s.connection.interrupt()
+	})
+	defer func() {
+		if !stop() {
+			<-interrupted
+		}
+	}()
 	var err error
 	if add {
 		err = s.native.Subscribe(ctx, topics...)
