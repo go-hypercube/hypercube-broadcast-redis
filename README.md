@@ -17,7 +17,7 @@ err = sub.Subscribe(operation, "orders:1")
 
 Always handle errors. Close subscriptions first, then `f.Close(ctx)` with a finite budget. First Close permanently stops admission and interrupts transport I/O. A timed-out Close retains ownership; repeat Close to continue joining. Borrowed dialers, native OnConnect and context credential callbacks must honor contexts. Uncooperative callbacks retain their resources until they return; no detached worker pretends to terminate them. SDK clients/connections never escape this package.
 
-`OptionsFromConfig` reads explicit `config.Config` values only: shared `BROADCAST_NAMESPACE`, `BROADCAST_FANOUT_TIMEOUT`, `BROADCAST_MAX_EVENT_BYTES`, `BROADCAST_FANOUT_BUFFER_EVENTS`, `BROADCAST_FANOUT_BUFFER_BYTES`; required `BROADCAST_REDIS_ADDR`; optional `_USERNAME`, `_PASSWORD`, `_DB`. DB accepts zero; Redis DB does not isolate ordinary Pub/Sub. Namespaces isolate deployments but do not authorize users. Present empty/invalid settings fail. TLS trust is configured through typed options, never environment inference.
+Construct typed `Options` with `Fanout.Namespace` and explicit SDK client options. Shared fanout defaults apply; invalid limits, timeouts, and dependencies fail construction. The caller owns injected clients; constructors own clients they create. No environment settings are read.
 
 ## Native SDK policies
 
