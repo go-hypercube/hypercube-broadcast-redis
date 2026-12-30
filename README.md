@@ -50,6 +50,3 @@ Set `BROADCAST_TEST_REDIS_ADDR=127.0.0.1:16379` for real-service tests. An expli
 Run `go mod tidy`, `make fmt`, `make lint`, `make test`, and `go test -mod=readonly -race -count=1 -timeout=5m ./...` with the test endpoint exported. These tests require socket access in the execution environment. Test fixtures never need production credentials.
 
 This checkout's relative module replacements are for coordinated sibling development. Publish the foundation module first; replace the foundation placeholder with its published version and remove local replacements before a coordinated driver release. No modules have been published by this implementation session. CI/release acceptance is completed in foundation F12.
-
-Local CI compatibility: run `make ci-check` before pushing changes. See
-[local CI checks](docs/local-ci.md) for prerequisites, full tests, and logs.
